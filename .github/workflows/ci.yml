@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  test:
+    name: Flutter ${{ matrix.flutter }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.41.0 is the floor (Dart 3.11.0): the oldest toolchain any
+        # consuming app runs in CI. Same floor as ol1n_telemetry.
+        flutter: ['3.41.0', 'stable']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter (pinned)
+        if: matrix.flutter != 'stable'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter }}
+          cache: true
+
+      - name: Set up Flutter (latest stable)
+        if: matrix.flutter == 'stable'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter pub get
+        working-directory: example
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter test
+        working-directory: example

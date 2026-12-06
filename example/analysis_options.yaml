@@ -1,0 +1,15 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  exclude:
+    - example/build/**
+    - build/**
+
+linter:
+  rules:
+    - prefer_final_locals
+    - unawaited_futures
+    - avoid_print
