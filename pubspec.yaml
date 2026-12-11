@@ -1,0 +1,26 @@
+name: ol1n_liveops
+description: >-
+  LiveOps for ol1n Flutter apps: the review prompt with one set of rules for
+  every app, the drop calendar with date locking and deep links, the local
+  notification policy and the shared settings rows. Sends nothing itself;
+  measuring goes through the app's ol1n_telemetry.
+version: 0.1.0
+homepage: https://github.com/lioilsources/ol1n_liveops
+repository: https://github.com/lioilsources/ol1n_liveops
+publish_to: none
+
+# Same floor as ol1n_telemetry: Flutter 3.41.x (Dart 3.11) is the oldest
+# toolchain any consuming app runs in CI.
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  in_app_review: ^2.0.10
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

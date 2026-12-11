@@ -1,0 +1,7 @@
+{"v": 1, "app": "example", "drops": [
+  {"id": "advent-2026", "kind": "seasonal", "start": "2026-11-29", "end": "2026-12-24",
+   "title": {"cs": "Advent", "en": "Advent"}, "body": {"cs": "Čtyři víkendy, čtyři nové kousky.", "en": "Four weekends, four new pieces."}},
+  {"id": "easter-2027", "kind": "content_pack", "start": "2027-03-08", "end": "2027-04-05",
+   "preview_from": "2027-03-01", "min_app_version": "1.1.0", "product_id": "pack_easter", "free_sampler": 5,
+   "title": {"cs": "Velikonoce", "en": "Easter"}}
+]}
