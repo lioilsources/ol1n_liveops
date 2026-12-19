@@ -78,6 +78,12 @@ najednou (čistá funkce `decideReview`, testy na každou hranu):
 | `kids: true` | jen s `parentZone: true` |
 
 Odchod do pozadí, `negativeSignal` i `paywallClosed` čekající žádost zruší.
+
+`negativeSignal` je pro skutečné potíže (technická chyba, palec dolů, vrácení
+peněz) a umlčí žádost na 14 dní. **Prohra ve hře se nehlásí**, patří ke hře;
+po prohře se jen nezavolá `happyMoment`. `coreAction` za dohranou hru se počítá
+i po prohře.
+
 Řádek „Ohodnotit“ (`openStorePage`) otevírá vždy stránku ve storu, nikdy
 dialog.
 
@@ -111,6 +117,7 @@ class PrefsLiveOpsStore implements LiveOpsStore {
    `Ol1nLiveOps.review.happyMoment('<akce>')`. Rozhoduje balíček, appka nic
    nepočítá.
 4. Chyba, palec dolů nebo vrácení peněz: `Ol1nLiveOps.review.negativeSignal('…')`.
+   Prohra ve hře sem nepatří, po ní se jen nevolá `happyMoment`.
    Zavřený paywall bez nákupu: `Ol1nLiveOps.paywallClosed()`.
 5. V Nastavení `LiveOpsSettingsRows` (řádek „Ohodnotit appku“ otevře stránku ve
    storu) nebo aspoň vlastní řádek s `Ol1nLiveOps.review.openStorePage()`.
