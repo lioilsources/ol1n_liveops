@@ -84,6 +84,48 @@ dialog.
 **Zakázáno v kódu i v review:** vlastní hvězdičkový dialog, předotázka „Líbí
 se ti appka?“, odměna za hodnocení, tlačítko, které volá nativní dialog.
 
+## Jen hodnocení (minimální zapojení)
+
+Appka bez dropů a notifikací potřebuje jen tohle. Pravidla z tabulky výše
+platí stejně, `bundledCalendar` a `notifier` se vynechají.
+
+1. Závislost `ol1n_liveops` (výš) a adaptér úložiště. Appka s
+   `ol1n_telemetry` použije svůj `TelemetryStore`, jinak stačí:
+
+```dart
+class PrefsLiveOpsStore implements LiveOpsStore {
+  @override
+  Future<String?> read(String k) async => (await SharedPreferences.getInstance()).getString(k);
+  @override
+  Future<void> write(String k, String v) async => (await SharedPreferences.getInstance()).setString(k, v);
+  @override
+  Future<void> remove(String k) async => (await SharedPreferences.getInstance()).remove(k);
+}
+```
+
+2. Při startu `Ol1nLiveOps.init(LiveOpsConfig(app:, appVersion:, appStoreId:,
+   store:, kids:, meter:))`. `app`, `kids` a `appStoreId` (`apple_id`) jsou v
+   `apps.yaml` ve StoreMetrics.
+3. Na místě úspěchu (`core_action` z `apps.yaml`) zavolat obojí:
+   `Ol1nLiveOps.coreAction('<akce>')` a hned po animaci úspěchu
+   `Ol1nLiveOps.review.happyMoment('<akce>')`. Rozhoduje balíček, appka nic
+   nepočítá.
+4. Chyba, palec dolů nebo vrácení peněz: `Ol1nLiveOps.review.negativeSignal('…')`.
+   Zavřený paywall bez nákupu: `Ol1nLiveOps.paywallClosed()`.
+5. V Nastavení `LiveOpsSettingsRows` (řádek „Ohodnotit appku“ otevře stránku ve
+   storu) nebo aspoň vlastní řádek s `Ol1nLiveOps.review.openStorePage()`.
+6. Dětská appka (`kids: true`): žádný automatický dialog. `happyMoment(…,
+   parentZone: true)` jen z rodičovské zóny, řádek „Ohodnotit“ za rodičovskou
+   bránou, měření žádné.
+7. Appka, která už má vlastní `in_app_review` (MirrorBooth, Puff), ho nahradí
+   tímhle, aby platila jedna pravidla a jeden limit.
+8. Test: `happyMoment` se volá po úspěchu. `decideReview` netestuj znovu, to
+   dělá balíček.
+
+Hra nebo appka mimo Flutter (Unity): stejná pravidla ručně, nativní API
+(`SKStoreReviewController` / `Device.RequestStoreReview`, Google Play In-App
+Review) a nikdy z tlačítka.
+
 ## Dropy
 
 Kalendář `assets/liveops.json` se balí do každého releasu (obsah na 2
